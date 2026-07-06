@@ -1,0 +1,125 @@
+<div class="dashboard-header-greeting" style="margin-bottom: 2rem;">
+  <h1 id="greeting-title" style="font-size: 1.8rem; font-weight: 700; margin-bottom: 0.25rem;">Good morning, ...</h1>
+  <p id="greeting-desc" style="color: var(--text-secondary); font-size: 0.95rem;">You have deadlines approaching today.</p>
+</div>
+
+<!-- KPI Cards -->
+<div class="kpi-grid">
+  <div class="kpi-card kpi-next-days">
+    <div class="kpi-icon-container">
+      <i class="fa-solid fa-calendar-days"></i>
+    </div>
+    <div class="kpi-info">
+      <span class="kpi-value" id="kpi-val-next7">0</span>
+      <span class="kpi-label">Next 7 Days</span>
+    </div>
+  </div>
+
+  <div class="kpi-card kpi-due-today">
+    <div class="kpi-icon-container">
+      <i class="fa-solid fa-clock"></i>
+    </div>
+    <div class="kpi-info">
+      <span class="kpi-value" id="kpi-val-today">0</span>
+      <span class="kpi-label">Due Today</span>
+    </div>
+  </div>
+
+  <div class="kpi-card kpi-overdue">
+    <div class="kpi-icon-container">
+      <i class="fa-solid fa-triangle-exclamation"></i>
+    </div>
+    <div class="kpi-info">
+      <span class="kpi-value" id="kpi-val-overdue" style="color: var(--danger);">0</span>
+      <span class="kpi-label">Overdue</span>
+    </div>
+  </div>
+
+  <div class="kpi-card kpi-completed">
+    <div class="kpi-icon-container">
+      <i class="fa-solid fa-circle-check"></i>
+    </div>
+    <div class="kpi-info">
+      <span class="kpi-value" id="kpi-val-completed">0</span>
+      <span class="kpi-label">Completed</span>
+    </div>
+  </div>
+</div>
+
+<div class="dashboard-layout">
+  <!-- Left Side: Deadlines Table -->
+  <div class="left-column">
+    <div class="content-card">
+      <div class="card-header">
+        <h3 class="card-title">Upcoming Deadlines</h3>
+        <a href="#/tasks" class="card-action-link">View all tasks <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+      
+      <div style="overflow-x: auto;">
+        <table class="deadlines-table">
+          <thead>
+            <tr>
+              <th>Task Name</th>
+              <th>Category</th>
+              <th>Due Date</th>
+              <th>Priority</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="upcoming-deadlines-tbody">
+            <!-- Loaded dynamically -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right Side Widgets -->
+  <div class="right-column">
+    <!-- Workload Calendar -->
+    <div class="calendar-widget">
+      <div class="calendar-header">
+        <button class="calendar-nav-btn" id="cal-prev"><i class="fa-solid fa-chevron-left"></i></button>
+        <span id="cal-month-year" style="font-weight: 700; font-size: 0.95rem;">June 2026</span>
+        <button class="calendar-nav-btn" id="cal-next"><i class="fa-solid fa-chevron-right"></i></button>
+      </div>
+      <div class="calendar-grid" id="calendar-grid-days">
+        <!-- Weekday Labels -->
+        <div class="calendar-day-label">Su</div>
+        <div class="calendar-day-label">Mo</div>
+        <div class="calendar-day-label">Tu</div>
+        <div class="calendar-day-label">We</div>
+        <div class="calendar-day-label">Th</div>
+        <div class="calendar-day-label">Fr</div>
+        <div class="calendar-day-label">Sa</div>
+        <!-- Days will be loaded dynamically -->
+      </div>
+      
+      <div class="priority-legend" style="margin-top: 1.25rem; display: flex; justify-content: space-between; font-size: 0.75rem; border-top: 1px solid var(--border); padding-top: 0.75rem;">
+        <span class="priority-badge low">Low</span>
+        <span class="priority-badge medium">Medium</span>
+        <span class="priority-badge high">High Priority</span>
+      </div>
+    </div>
+
+    <!-- Category Focus Widget -->
+    <div class="content-card">
+      <div class="card-header">
+        <h3 class="card-title">Category Focus</h3>
+      </div>
+      <div id="category-focus-list" style="display: flex; flex-direction: column; gap: 0.75rem;">
+        <!-- Loaded dynamically -->
+      </div>
+    </div>
+
+    <!-- Stay Focused Progress Widget -->
+    <div class="focus-widget">
+      <h3 class="focus-widget-title">Stay Focused!</h3>
+      <p class="focus-widget-desc" id="focus-widget-desc">You've completed 0 tasks this week. Keep going!</p>
+      <div class="focus-progress-bar">
+        <div class="focus-progress-fill" id="focus-progress-fill"></div>
+      </div>
+      <button class="focus-btn" onclick="location.hash='#/tasks'">View Weekly Progress</button>
+    </div>
+  </div>
+</div>

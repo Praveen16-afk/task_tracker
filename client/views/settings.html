@@ -1,0 +1,58 @@
+<div class="settings-page-header" style="margin-bottom: 2rem;">
+  <h1 style="font-size: 1.8rem; font-weight: 700; margin-bottom: 0.25rem;">Settings</h1>
+  <p style="color: var(--text-secondary); font-size: 0.95rem;">Configure application options, notification preferences, and themes.</p>
+</div>
+
+<div class="content-card" style="max-width: 600px;">
+  <div class="card-header" style="border-bottom: 1px solid var(--border); padding-bottom: 1rem; margin-bottom: 1.5rem;">
+    <h3 class="card-title">User Preferences</h3>
+  </div>
+
+  <form id="preferences-form">
+    <!-- Theme Selection -->
+    <div class="form-group" style="margin-bottom: 2rem;">
+      <label class="form-label" style="font-size: 0.95rem;">Interface Theme</label>
+      <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 0.75rem;">Select your preferred look for the application. Choose dark theme to reduce eye strain in low-light environments.</p>
+      
+      <div style="display: flex; gap: 1rem;">
+        <label class="btn-secondary" style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; flex: 1; padding: 1rem; justify-content: center; border-color: var(--border);">
+          <input type="radio" name="settings-theme" value="light" checked style="accent-color: var(--primary);">
+          <span><i class="fa-solid fa-sun" style="color: var(--warning);"></i> Light Theme</span>
+        </label>
+        <label class="btn-secondary" style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; flex: 1; padding: 1rem; justify-content: center; border-color: var(--border);">
+          <input type="radio" name="settings-theme" value="dark" style="accent-color: var(--primary);">
+          <span><i class="fa-solid fa-moon" style="color: var(--primary);"></i> Dark Theme</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Notification Toggles -->
+    <div class="form-group" style="margin-bottom: 2rem; border-top: 1px solid var(--border); padding-top: 1.5rem;">
+      <label class="form-label" style="font-size: 0.95rem;">Notification Preferences</label>
+      <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 1rem;">Choose how you want to be alerted of upcoming deadlines and critical events.</p>
+      
+      <div style="display: flex; flex-direction: column; gap: 1rem;">
+        <label class="filter-option-item" style="font-size: 0.95rem;">
+          <input type="checkbox" id="pref-email-notifications" checked style="width: 16px; height: 16px;">
+          <div style="display: flex; flex-direction: column; margin-left: 0.5rem;">
+            <span style="font-weight: 500;">Email Reminders</span>
+            <span style="font-size: 0.75rem; color: var(--text-tertiary);">Receive daily digests and due-date email updates.</span>
+          </div>
+        </label>
+
+        <label class="filter-option-item" style="font-size: 0.95rem; margin-top: 0.5rem;">
+          <input type="checkbox" id="pref-browser-notifications" checked style="width: 16px; height: 16px;">
+          <div style="display: flex; flex-direction: column; margin-left: 0.5rem;">
+            <span style="font-weight: 500;">In-App Alert Toggles</span>
+            <span style="font-size: 0.75rem; color: var(--text-tertiary);">Get real-time browser alerts and system prompts.</span>
+          </div>
+        </label>
+      </div>
+    </div>
+
+    <!-- Save button -->
+    <div style="border-top: 1px solid var(--border); padding-top: 1.5rem; display: flex; justify-content: flex-end;">
+      <button type="submit" class="btn-primary" style="padding: 0.7rem 2rem;">Save Preferences</button>
+    </div>
+  </form>
+</div>

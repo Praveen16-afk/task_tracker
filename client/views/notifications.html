@@ -1,0 +1,78 @@
+<div class="notifications-page-header" style="margin-bottom: 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+  <div>
+    <h1 style="font-size: 1.8rem; font-weight: 700; margin-bottom: 0.25rem;">Notifications</h1>
+    <p style="color: var(--text-secondary); font-size: 0.95rem;">Track due-dates, alerts, and system notifications.</p>
+  </div>
+  <div style="display: flex; gap: 0.75rem;">
+    <button class="btn-secondary" id="notif-btn-read-all"><i class="fa-solid fa-envelope-open"></i> Mark all read</button>
+    <button class="btn-secondary" id="notif-btn-clear" style="color: var(--danger); border-color: var(--danger);"><i class="fa-solid fa-trash-can"></i> Clear History</button>
+  </div>
+</div>
+
+<div class="content-card">
+  <div id="notifications-list-container" style="display: flex; flex-direction: column; gap: 1rem;">
+    <!-- Notifications will be loaded dynamically -->
+    <div style="display: flex; justify-content: center; padding: 2rem;">
+      <div class="spinner" style="border-top-color:var(--primary);"></div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .notification-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background-color: var(--bg-primary);
+    transition: all var(--transition-fast);
+  }
+  
+  .notification-item.unread {
+    background-color: var(--bg-secondary);
+    border-color: var(--primary);
+    box-shadow: var(--shadow-sm);
+  }
+  
+  .notification-item.unread::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    background-color: var(--primary);
+    border-radius: 50%;
+    margin-top: 6px;
+    flex-shrink: 0;
+  }
+  
+  .notif-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+  
+  .notif-icon.due_date { background-color: var(--warning-light); color: var(--warning); }
+  .notif-icon.alert { background-color: var(--danger-light); color: var(--danger); }
+  .notif-icon.system { background-color: var(--primary-light); color: var(--primary); }
+  
+  .notif-details {
+    flex: 1;
+  }
+  
+  .notif-message {
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+  
+  .notif-date {
+    font-size: 0.75rem;
+    color: var(--text-tertiary);
+    margin-top: 0.25rem;
+  }
+</style>

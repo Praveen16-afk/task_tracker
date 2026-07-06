@@ -1,0 +1,36 @@
+# docker-compose.yml - Multi-container setup for local running and staging deployments
+
+version: '3.8'
+
+services:
+  # Node.js backend application service
+  app:
+    build: .
+    container_name: student_task_tracker_app
+    restart: always
+    ports:
+      - "5000:5000"
+    environment:
+      - PORT=5000
+      - MONGODB_URI=mongodb://mongo:27017/student-task-tracker
+      - JWT_SECRET=student_tracker_jwt_secret_key_987654321
+      - JWT_REFRESH_SECRET=student_tracker_jwt_refresh_secret_key_123456789
+      - JWT_EXPIRE=15m
+      - JWT_REFRESH_EXPIRE=7d
+      - NODE_ENV=production
+      - MOCK_EMAIL_SEND=true
+    depends_on:
+      - mongo
+
+  # MongoDB database service
+  mongo:
+    image: mongo:6.0
+    container_name: student_task_tracker_db
+    restart: always
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+volumes:
+  mongo_data:

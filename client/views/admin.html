@@ -1,0 +1,112 @@
+<div class="admin-page-header" style="margin-bottom: 2rem;">
+  <h1 style="font-size: 1.8rem; font-weight: 700; margin-bottom: 0.25rem;">Admin Control Console</h1>
+  <p style="color: var(--text-secondary); font-size: 0.95rem;">Manage platform users, inspect security logs, and audit CRUD actions.</p>
+</div>
+
+<!-- System KPI Cards -->
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-icon-container" style="background-color: var(--primary-light); color: var(--primary);">
+      <i class="fa-solid fa-users"></i>
+    </div>
+    <div class="kpi-info">
+      <span class="kpi-value" id="admin-val-users">0</span>
+      <span class="kpi-label">Total Users</span>
+    </div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-icon-container" style="background-color: var(--success-light); color: var(--success);">
+      <i class="fa-solid fa-clipboard-list"></i>
+    </div>
+    <div class="kpi-info">
+      <span class="kpi-value" id="admin-val-tasks">0</span>
+      <span class="kpi-label">Active Tasks</span>
+    </div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-icon-container" style="background-color: var(--warning-light); color: var(--warning);">
+      <i class="fa-solid fa-tags"></i>
+    </div>
+    <div class="kpi-info">
+      <span class="kpi-value" id="admin-val-categories">0</span>
+      <span class="kpi-label">Categories</span>
+    </div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-icon-container" style="background-color: var(--danger-light); color: var(--danger);">
+      <i class="fa-solid fa-file-shield"></i>
+    </div>
+    <div class="kpi-info">
+      <span class="kpi-value" id="admin-val-logs">0</span>
+      <span class="kpi-label">Security Audit Logs</span>
+    </div>
+  </div>
+</div>
+
+<!-- Grid for management -->
+<div style="display: flex; flex-direction: column; gap: 1.5rem;">
+  <!-- User Management Card -->
+  <div class="content-card">
+    <div class="card-header">
+      <h3 class="card-title">User Management</h3>
+      <div style="position: relative; width: 240px;">
+        <input type="text" id="admin-user-search" class="form-input" placeholder="Search user..." style="padding-left: 2rem; padding-top: 0.4rem; padding-bottom: 0.4rem; font-size: 0.85rem;">
+        <i class="fa-solid fa-magnifying-glass" style="position: absolute; left: 0.75rem; top: 50%; transform: translateY(-50%); color: var(--text-tertiary); font-size: 0.8rem;"></i>
+      </div>
+    </div>
+    
+    <div style="overflow-x: auto;">
+      <table class="deadlines-table" style="width: 100%;">
+        <thead>
+          <tr>
+            <th>Username</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Registered At</th>
+            <th style="text-align: right;">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="admin-users-tbody">
+          <!-- Loaded dynamically -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Audit Logs Card -->
+  <div class="content-card">
+    <div class="card-header" style="flex-wrap: wrap; gap: 1rem;">
+      <h3 class="card-title">System Audit & Security Logs</h3>
+      <div style="display: flex; gap: 0.75rem; align-items: center;">
+        <select id="admin-audit-action-filter" class="select-control" style="font-size: 0.85rem; padding: 0.4rem 1rem;">
+          <option value="">All Actions</option>
+          <option value="LOGIN_SUCCESS">Login Success</option>
+          <option value="LOGIN_FAILURE">Login Failures</option>
+          <option value="USER_REGISTER">Registration</option>
+          <option value="CREATE_TASK">Task Creation</option>
+          <option value="DELETE_TASK">Task Deletion</option>
+          <option value="PASSWORD_CHANGE_SUCCESS">Password Changes</option>
+        </select>
+        <button class="btn-secondary" id="admin-audit-refresh-btn" style="padding: 0.4rem 1rem;"><i class="fa-solid fa-arrows-rotate"></i> Refresh</button>
+      </div>
+    </div>
+    
+    <div style="overflow-x: auto;">
+      <table class="deadlines-table" style="width: 100%;">
+        <thead>
+          <tr>
+            <th>Timestamp</th>
+            <th>User</th>
+            <th>Action</th>
+            <th>Details</th>
+            <th>IP Address</th>
+            <th>User Agent</th>
+          </tr>
+        </thead>
+        <tbody id="admin-audit-tbody">
+          <!-- Loaded dynamically -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

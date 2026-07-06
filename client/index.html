@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Student Task Tracker</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Chart.js CDN for analytics graphs -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Sidebar navigation -->
+    <aside class="sidebar">
+      <div class="logo-container">
+        <div class="logo-icon">T</div>
+        <span class="logo-text">TaskTracker</span>
+      </div>
+
+      <nav>
+        <span class="nav-section-title">Navigation</span>
+        <ul class="nav-links">
+          <li>
+            <a href="#/dashboard" class="nav-link" id="nav-dashboard">
+              <i class="fa-solid fa-gauge"></i>
+              <span>Dashboard</span>
+            </a>
+          </li>
+          <li>
+            <a href="#/tasks" class="nav-link" id="nav-tasks">
+              <i class="fa-solid fa-list-check"></i>
+              <span>All Tasks</span>
+            </a>
+          </li>
+          <li>
+            <a href="#/categories" class="nav-link" id="nav-categories">
+              <i class="fa-solid fa-tags"></i>
+              <span>Categories</span>
+            </a>
+          </li>
+          <li>
+            <a href="#/notifications" class="nav-link" id="nav-notifications">
+              <i class="fa-solid fa-bell"></i>
+              <span>Notifications</span>
+              <span class="badge-dot" id="notif-badge-sidebar" style="display:none; position:relative; margin-left:auto; top:0; right:0;"></span>
+            </a>
+          </li>
+          <li>
+            <a href="#/analytics" class="nav-link" id="nav-analytics">
+              <i class="fa-solid fa-chart-line"></i>
+              <span>Analytics</span>
+            </a>
+          </li>
+        </ul>
+
+        <span class="nav-section-title" id="admin-nav-title" style="display:none;">Admin Console</span>
+        <ul class="nav-links" id="admin-nav-links" style="display:none;">
+          <li>
+            <a href="#/admin" class="nav-link" id="nav-admin">
+              <i class="fa-solid fa-user-shield"></i>
+              <span>User Admin</span>
+            </a>
+          </li>
+        </ul>
+
+        <span class="nav-section-title">User</span>
+        <ul class="nav-links">
+          <li>
+            <a href="#/profile" class="nav-link" id="nav-profile">
+              <i class="fa-solid fa-user"></i>
+              <span>Profile</span>
+            </a>
+          </li>
+          <li>
+            <a href="#/settings" class="nav-link" id="nav-settings">
+              <i class="fa-solid fa-sliders"></i>
+              <span>Settings</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="logout-btn" id="logout-btn">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          <span>Log Out</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Wrapper -->
+    <div class="main-wrapper">
+      <!-- App Header / Shell -->
+      <header class="app-header">
+        <div class="search-bar-container">
+          <i class="fa-solid fa-magnifying-glass search-bar-icon"></i>
+          <input type="text" id="global-search" class="search-bar-input" placeholder="Quick search tasks...">
+        </div>
+
+        <div class="header-actions">
+          <!-- Theme Toggle -->
+          <button class="action-icon-btn" id="theme-toggle-btn" title="Toggle Dark/Light Mode">
+            <i class="fa-solid fa-moon" id="theme-icon"></i>
+          </button>
+
+          <!-- Notifications Dropdown trigger -->
+          <button class="action-icon-btn" id="header-notif-btn" title="Notifications">
+            <i class="fa-solid fa-bell"></i>
+            <span class="badge-dot" id="notif-badge-header" style="display:none;"></span>
+          </button>
+
+          <!-- User Widget -->
+          <div class="user-profile-widget" id="user-widget">
+            <div class="user-avatar" id="widget-avatar">A</div>
+            <div class="user-info-text">
+              <span class="user-display-name" id="widget-username">Alex</span>
+              <span class="user-role-tag" id="widget-role">Student</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Page Viewport -->
+      <main class="content-viewport" id="content-viewport">
+        <!-- SPA views will be mounted here -->
+        <div class="spinner-container" style="display:flex; justify-content:center; align-items:center; height:300px;">
+          <div class="spinner" style="border-top-color:var(--primary); width:40px; height:40px;"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Task Edit/Add Modal -->
+  <div class="modal-backdrop" id="task-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title" id="task-modal-title">New Task</h3>
+        <button class="modal-close-btn" id="task-modal-close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <form id="task-form">
+          <input type="hidden" id="task-id-field">
+          
+          <div class="form-group">
+            <label for="task-title" class="form-label">Task Title</label>
+            <input type="text" id="task-title" class="form-input" placeholder="e.g. Submit CS Homework" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="task-desc" class="form-label">Description</label>
+            <textarea id="task-desc" class="form-input" rows="3" placeholder="Details about this assignment..."></textarea>
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label for="task-category" class="form-label">Category</label>
+              <select id="task-category" class="select-control" style="width: 100%;" required>
+                <!-- Categories will be loaded dynamically -->
+              </select>
+            </div>
+            
+            <div class="form-group">
+              <label for="task-due" class="form-label">Due Date</label>
+              <input type="datetime-local" id="task-due" class="form-input" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Priority Level</label>
+            <div class="priority-selector">
+              <div class="priority-option low" data-priority="low">Low</div>
+              <div class="priority-option selected medium" data-priority="medium">Medium</div>
+              <div class="priority-option high" data-priority="high">High</div>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" id="task-modal-cancel">Cancel</button>
+        <button class="btn-primary" id="task-modal-save">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Global scripts -->
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/router.js"></script>
+
+  <!-- View Controller scripts loaded synchronously for routing -->
+  <script src="js/dashboard.js"></script>
+  <script src="js/tasks.js"></script>
+  <script src="js/categories.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/profile.js"></script>
+  <script src="js/settings.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/analytics.js"></script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register - Student Task Tracker</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="auth-wrapper">
+
+  <div class="auth-card">
+    <div class="auth-header">
+      <div class="logo-container" style="justify-content: center; margin-bottom: 1rem;">
+        <div class="logo-icon">T</div>
+        <div class="logo-text">TaskTracker</div>
+      </div>
+      <h1 class="auth-title">Create Account</h1>
+      <p class="auth-desc">Register to begin tracking your tasks and assignments</p>
+    </div>
+
+    <form id="register-form">
+      <div class="form-group">
+        <label for="username" class="form-label">Username</label>
+        <input type="text" id="username" class="form-input" placeholder="alex" required minlength="3">
+      </div>
+
+      <div class="form-group">
+        <label for="email" class="form-label">Email Address</label>
+        <input type="email" id="email" class="form-input" placeholder="alex@example.com" required>
+      </div>
+
+      <div class="form-group">
+        <label for="password" class="form-label">Password</label>
+        <input type="password" id="password" class="form-input" placeholder="••••••••" required minlength="6">
+        <span style="font-size: 0.75rem; color: var(--text-tertiary);">Must contain letters and numbers</span>
+      </div>
+
+      <button type="submit" id="submit-btn" class="auth-btn">
+        <span>Register</span>
+      </button>
+    </form>
+
+    <div class="auth-footer">
+      Already have an account? <a href="login.html" class="auth-link">Login here</a>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // If already logged in, redirect to index
+      if (localStorage.getItem('accessToken')) {
+        window.location.href = 'index.html';
+        return;
+      }
+      
+      const form = document.getElementById('register-form');
+      const submitBtn = document.getElementById('submit-btn');
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        const username = document.getElementById('username').value;
+        const email = document.getElementById('email').value;
+        const password = document.getElementById('password').value;
+
+        // Local Validation check
+        const hasLetter = /[a-zA-Z]/.test(password);
+        const hasNumber = /[0-9]/.test(password);
+        if (!hasLetter || !hasNumber) {
+          showToast('Password must contain both letters and numbers', 'warning');
+          return;
+        }
+        
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<span class="spinner"></span>';
+        
+        try {
+          const res = await API.post('/auth/register', { username, email, password });
+          
+          if (res.success) {
+            localStorage.setItem('accessToken', res.token);
+            localStorage.setItem('refreshToken', res.refreshToken);
+            localStorage.setItem('user', JSON.stringify(res.user));
+            
+            showToast('Registration successful! Welcome!', 'success');
+            setTimeout(() => {
+              window.location.href = 'index.html';
+            }, 1000);
+          } else {
+            showToast(res.message || 'Registration failed. Try again.', 'danger');
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = '<span>Register</span>';
+          }
+        } catch (err) {
+          showToast(err.message || 'An error occurred. Please try again.', 'danger');
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = '<span>Register</span>';
+        }
+      });
+    });
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = `toast show ${type}`;
+      toast.innerHTML = `<span class="toast-message">${message}</span>`;
+      container.appendChild(toast);
+      
+      setTimeout(() => {
+        toast.classList.remove('show');
+        setTimeout(() => {
+          toast.remove();
+        }, 300);
+      }, 3000);
+    }
+  </script>
+</body>
+</html>

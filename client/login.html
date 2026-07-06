@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Student Task Tracker</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="auth-wrapper">
+
+  <div class="auth-card">
+    <div class="auth-header">
+      <div class="logo-container" style="justify-content: center; margin-bottom: 1rem;">
+        <div class="logo-icon">T</div>
+        <div class="logo-text">TaskTracker</div>
+      </div>
+      <h1 class="auth-title">Welcome Back</h1>
+      <p class="auth-desc">Login to continue tracking your assignments</p>
+    </div>
+
+    <form id="login-form">
+      <div class="form-group">
+        <label for="email" class="form-label">Email Address</label>
+        <input type="email" id="email" class="form-input" placeholder="alex@example.com" required>
+      </div>
+
+      <div class="form-group">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+          <label for="password" class="form-label" style="margin-bottom: 0;">Password</label>
+          <a href="#" id="forgot-password-link" class="auth-link" style="font-size: 0.8rem;">Forgot Password?</a>
+        </div>
+        <input type="password" id="password" class="form-input" placeholder="••••••••" required>
+      </div>
+
+      <button type="submit" id="submit-btn" class="auth-btn">
+        <span>Login</span>
+      </button>
+    </form>
+
+    <div class="auth-footer">
+      Don't have an account? <a href="register.html" class="auth-link">Register here</a>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // If already logged in, redirect to index
+      if (localStorage.getItem('accessToken')) {
+        window.location.href = 'index.html';
+        return;
+      }
+      
+      const form = document.getElementById('login-form');
+      const submitBtn = document.getElementById('submit-btn');
+      const forgotLink = document.getElementById('forgot-password-link');
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        const email = document.getElementById('email').value;
+        const password = document.getElementById('password').value;
+        
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<span class="spinner"></span>';
+        
+        try {
+          const res = await API.post('/auth/login', { email, password });
+          
+          if (res.success) {
+            localStorage.setItem('accessToken', res.token);
+            localStorage.setItem('refreshToken', res.refreshToken);
+            localStorage.setItem('user', JSON.stringify(res.user));
+            
+            showToast('Login successful! Redirecting...', 'success');
+            setTimeout(() => {
+              window.location.href = 'index.html';
+            }, 1000);
+          } else {
+            showToast(res.message || 'Login failed. Please check your credentials.', 'danger');
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = '<span>Login</span>';
+          }
+        } catch (err) {
+          showToast(err.message || 'An error occurred. Please try again.', 'danger');
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = '<span>Login</span>';
+        }
+      });
+
+      forgotLink.addEventListener('click', async (e) => {
+        e.preventDefault();
+        const email = document.getElementById('email').value;
+        if (!email) {
+          showToast('Please enter your email address to request a reset.', 'warning');
+          return;
+        }
+        
+        try {
+          const res = await API.post('/auth/forgot-password', { email });
+          if (res.success) {
+            showToast(res.message, 'success');
+          } else {
+            showToast(res.message, 'danger');
+          }
+        } catch (err) {
+          showToast(err.message || 'Failed to send reset request', 'danger');
+        }
+      });
+    });
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = `toast show ${type}`;
+      toast.innerHTML = `<span class="toast-message">${message}</span>`;
+      container.appendChild(toast);
+      
+      setTimeout(() => {
+        toast.classList.remove('show');
+        setTimeout(() => {
+          toast.remove();
+        }, 300);
+      }, 3000);
+    }
+  </script>
+</body>
+</html>

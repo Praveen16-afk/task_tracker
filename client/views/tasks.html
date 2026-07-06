@@ -1,0 +1,116 @@
+<div class="task-page-header" style="margin-bottom: 2rem; display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem;">
+  <div>
+    <h1 style="font-size: 1.8rem; font-weight: 700; margin-bottom: 0.25rem;">Task Management</h1>
+    <p style="color: var(--text-secondary); font-size: 0.95rem;">Organize and manage your academic workload efficiently.</p>
+  </div>
+  <button class="btn-primary" id="new-task-btn"><i class="fa-solid fa-plus"></i> New Task</button>
+</div>
+
+<div class="task-page-layout">
+  <!-- Filters Sidebar -->
+  <aside class="task-sidebar-filters">
+    <!-- Search inside tasks -->
+    <div>
+      <h3 class="filter-group-title">Search</h3>
+      <div style="position: relative;">
+        <input type="text" id="task-filter-search" class="form-input" placeholder="Filter by title..." style="padding-left: 2rem;">
+        <i class="fa-solid fa-magnifying-glass" style="position: absolute; left: 0.75rem; top: 50%; transform: translateY(-50%); color: var(--text-tertiary); font-size: 0.85rem;"></i>
+      </div>
+    </div>
+
+    <!-- Category filters -->
+    <div>
+      <h3 class="filter-group-title">Categories</h3>
+      <div class="filter-option-list" id="filter-categories-list">
+        <!-- Loaded dynamically -->
+      </div>
+    </div>
+
+    <!-- Status Filter -->
+    <div>
+      <h3 class="filter-group-title">Status</h3>
+      <div class="filter-option-list">
+        <label class="filter-option-item">
+          <input type="radio" name="status-filter" value="" checked>
+          <span>All Tasks</span>
+        </label>
+        <label class="filter-option-item">
+          <input type="radio" name="status-filter" value="pending">
+          <span>Pending</span>
+        </label>
+        <label class="filter-option-item">
+          <input type="radio" name="status-filter" value="completed">
+          <span>Completed</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Priority Filter -->
+    <div>
+      <h3 class="filter-group-title">Priority</h3>
+      <div class="filter-option-list">
+        <label class="filter-option-item">
+          <input type="checkbox" name="priority-filter" value="high">
+          <span>High Priority</span>
+        </label>
+        <label class="filter-option-item">
+          <input type="checkbox" name="priority-filter" value="medium">
+          <span>Medium Priority</span>
+        </label>
+        <label class="filter-option-item">
+          <input type="checkbox" name="priority-filter" value="low">
+          <span>Low Priority</span>
+        </label>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Task List Main Area -->
+  <div class="task-list-main">
+    
+    <!-- Bulk Actions bar (visible only when tasks selected) -->
+    <div class="bulk-actions-bar" id="bulk-actions-bar" style="display: none;">
+      <span id="bulk-selected-count">0 tasks selected</span>
+      <div class="bulk-actions-btns">
+        <button class="btn-secondary" id="bulk-btn-complete" style="padding: 0.3rem 0.75rem; font-size: 0.8rem; background: white; color: var(--success); border-color: var(--success);"><i class="fa-solid fa-check"></i> Complete</button>
+        <button class="btn-secondary" id="bulk-btn-delete" style="padding: 0.3rem 0.75rem; font-size: 0.8rem; background: white; color: var(--danger); border-color: var(--danger);"><i class="fa-solid fa-trash"></i> Delete</button>
+        <select id="bulk-category-select" class="select-control" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;">
+          <option value="">Move to...</option>
+          <!-- Loaded dynamically -->
+        </select>
+      </div>
+    </div>
+
+    <!-- Controls -->
+    <div class="task-list-controls">
+      <div class="controls-left">
+        <span id="tasks-results-count" style="font-size: 0.9rem; color: var(--text-secondary); font-weight: 500;">Showing 0 tasks</span>
+      </div>
+      <div class="controls-right">
+        <label for="task-sort-by" style="font-size: 0.85rem; color: var(--text-secondary); font-weight: 500;">Sort By:</label>
+        <select id="task-sort-by" class="select-control">
+          <option value="dueDate" data-order="asc">Deadline (Ascending)</option>
+          <option value="dueDate" data-order="desc">Deadline (Descending)</option>
+          <option value="priority" data-order="desc">Priority (High first)</option>
+          <option value="title" data-order="asc">Title (A-Z)</option>
+          <option value="createdAt" data-order="desc">Recently Added</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Task List Container -->
+    <div class="task-grid-container" id="tasks-list-container">
+      <!-- Loading spinner inside list -->
+      <div style="display: flex; justify-content: center; padding: 3rem;">
+        <div class="spinner" style="border-top-color:var(--primary);"></div>
+      </div>
+    </div>
+
+    <!-- Pagination -->
+    <div class="pagination-container" style="display: flex; justify-content: space-between; align-items: center; margin-top: 2rem; border-top: 1px solid var(--border); padding-top: 1.5rem;">
+      <button class="btn-secondary" id="pagination-prev" disabled>Previous</button>
+      <span id="pagination-info" style="font-size: 0.9rem; color: var(--text-secondary);">Page 1 of 1</span>
+      <button class="btn-secondary" id="pagination-next" disabled>Next</button>
+    </div>
+  </div>
+</div>

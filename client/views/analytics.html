@@ -1,0 +1,67 @@
+<div class="analytics-page-header" style="margin-bottom: 2rem;">
+  <h1 style="font-size: 1.8rem; font-weight: 700; margin-bottom: 0.25rem;">Analytics & Reports</h1>
+  <p style="color: var(--text-secondary); font-size: 0.95rem;">Track your productivity, task completion rates, and workload focus.</p>
+</div>
+
+<!-- Key Performance Stats -->
+<div class="kpi-grid">
+  <div class="kpi-card" style="flex-direction: column; align-items: flex-start; justify-content: space-between; min-height: 120px;">
+    <span class="kpi-label">Completion Ratio</span>
+    <span class="kpi-value" id="analytics-val-ratio">0%</span>
+    <span style="font-size: 0.75rem; color: var(--text-secondary);" id="analytics-lbl-ratio-desc">Completed vs. total tasks</span>
+  </div>
+  <div class="kpi-card" style="flex-direction: column; align-items: flex-start; justify-content: space-between; min-height: 120px;">
+    <span class="kpi-label">Pending Tasks</span>
+    <span class="kpi-value" id="analytics-val-pending">0</span>
+    <span style="font-size: 0.75rem; color: var(--text-secondary);">Currently in progress</span>
+  </div>
+  <div class="kpi-card" style="flex-direction: column; align-items: flex-start; justify-content: space-between; min-height: 120px;">
+    <span class="kpi-label">Overdue Tasks</span>
+    <span class="kpi-value" id="analytics-val-overdue" style="color: var(--danger);">0</span>
+    <span style="font-size: 0.75rem; color: var(--text-secondary);">Require immediate focus</span>
+  </div>
+</div>
+
+<!-- Charts Grid -->
+<div class="dashboard-layout" style="grid-template-columns: 1fr 1fr;">
+  <!-- Weekly Progress -->
+  <div class="content-card">
+    <div class="card-header">
+      <h3 class="card-title">Weekly Productivity Report</h3>
+    </div>
+    <div class="chart-container">
+      <canvas id="weekly-report-chart"></canvas>
+    </div>
+  </div>
+
+  <!-- Category Allocation (Doughnut) -->
+  <div class="content-card">
+    <div class="card-header">
+      <h3 class="card-title">Workload Concentration</h3>
+    </div>
+    <div class="chart-container">
+      <canvas id="category-report-chart"></canvas>
+    </div>
+  </div>
+</div>
+
+<!-- Monthly/Historical Performance -->
+<div class="content-card" style="margin-top: 1.5rem;">
+  <div class="card-header">
+    <h3 class="card-title">Monthly Completion Analytics</h3>
+  </div>
+  <div style="overflow-x: auto;">
+    <table class="deadlines-table" style="width: 100%;">
+      <thead>
+        <tr>
+          <th>Timeframe</th>
+          <th>Completed Tasks Count</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="monthly-analytics-tbody">
+        <!-- Loaded dynamically -->
+      </tbody>
+    </table>
+  </div>
+</div>
